@@ -118,7 +118,7 @@
 
   var api = {
     BODIES: ["Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"],
-    julian: julian, position: position, altAz: altAz, gmst: gmst, moonPhase: moonPhase, angleBetween: angleBetween
+    julian: julian, position: position, altAz: altAz, horizontal: horizontal, gmst: gmst, moonPhase: moonPhase, angleBetween: angleBetween
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.OASky = api;

@@ -2,7 +2,7 @@
 .tn-hero { padding-bottom: 36px; }
 .tn-app { padding-bottom: 90px; }
 
-.tn-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 18px; padding: 22px 24px; border-radius: 22px;
+.tn-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 18px; padding: 22px 24px; border-radius: 6px;
   background: var(--sky-raised); box-shadow: inset 0 0 0 1px var(--line); }
 .tn-controls label { display: flex; flex-direction: column; gap: 6px; font-size: .95rem; color: var(--haze); }
 .tn-controls select, .tn-controls input {
@@ -43,7 +43,7 @@
 
 .tn-night { margin-top: 64px; }
 .tn-night .fine { margin-bottom: 18px; }
-.tn-night svg { width: 100%; border-radius: 16px; cursor: crosshair; }
+.tn-night svg { width: 100%; border-radius: 6px; cursor: crosshair; }
 .tn-tick { font: 12px var(--body); fill: var(--haze); font-variant-numeric: tabular-nums; }
 .tn-row { font: 500 13px var(--display); fill: var(--star); }
 
