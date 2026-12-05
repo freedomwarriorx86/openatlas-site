@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAtlas Lab: prototypes and ideas</title>
+  <meta name="description" content="The OpenAtlas Lab: small open-source prototypes you can try today, and the ideas we might build next.">
+  <meta name="theme-color" content="#0B1430">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Unbounded:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="OpenAtlas home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" stroke="#5EEAD4" stroke-width="2"/>
+          <g transform="rotate(-25 14 14)">
+            <ellipse cx="14" cy="14" rx="12" ry="5" stroke="#5EEAD4" stroke-width="1.5"/>
+            <circle cx="25.05" cy="12.05" r="2.5" fill="#FFB86B"/>
+          </g>
+        </svg>
+        OpenAtlas
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="../#projects" class="hide-sm">Projects</a>
+        <a href="./" aria-current="page">Lab</a>
+        <a href="../#about" class="hide-sm">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pv-hero">
+      <div class="wrap">
+        <a class="crumb" href="../#projects">OpenAtlas projects</a>
+        <h1>The Lab</h1>
+        <p class="lead">Where new tools start. Some are <strong>prototypes you can try now</strong>; others are only ideas. The good ones grow into real projects.</p>
+      </div>
+    </section>
+
+    <section class="section lab-now" aria-labelledby="try-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="try-title">Try them now</h2>
+          <p>Each one runs in your browser, with no sign-up and nothing to install.</p>
+        </div>
+        <div class="lab-grid">
+          <a class="lab-card" href="tonight/">
+            <svg class="lab-art" viewBox="0 0 320 180" aria-hidden="true">
+              <rect width="320" height="180" fill="#070D22"/>
+              <circle cx="160" cy="190" r="150" fill="#0D1838" stroke="#22305A" stroke-width="1.5"/>
+              <circle cx="160" cy="190" r="100" fill="none" stroke="#5EEAD4" stroke-opacity=".18"/>
+              <circle cx="160" cy="190" r="50" fill="none" stroke="#5EEAD4" stroke-opacity=".18"/>
+              <circle cx="96" cy="108" r="7" fill="#FFD9A8"/><circle cx="96" cy="108" r="15" fill="#FFD9A8" opacity=".12"/>
+              <circle cx="214" cy="86" r="5" fill="#E8D28A"/>
+              <circle cx="246" cy="128" r="5" fill="#FF8A65"/>
+              <path d="M130 70a12 12 0 1 0 14 14a10 10 0 1 1-14-14z" fill="#EAF0FB"/>
+              <g fill="#EAF0FB"><circle cx="40" cy="30" r="1"/><circle cx="280" cy="22" r="1.2"/><circle cx="190" cy="40" r=".8"/><circle cx="60" cy="70" r=".8"/><circle cx="300" cy="80" r="1"/></g>
+            </svg>
+            <span class="chip">Prototype</span>
+            <h3>Tonight's Sky</h3>
+            <p>Which planets are up tonight, when they rise and set, and where to look. Works offline and keeps your location to itself.</p>
+          </a>
+          <a class="lab-card" href="orbits/">
+            <svg class="lab-art" viewBox="0 0 320 180" aria-hidden="true">
+              <rect width="320" height="180" fill="#070D22"/>
+              <ellipse cx="160" cy="90" rx="46" ry="46" fill="none" stroke="#5EEAD4" stroke-opacity=".7" stroke-width="1.5"/>
+              <ellipse cx="190" cy="90" rx="110" ry="58" fill="none" stroke="#FFB86B" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="4 6"/>
+              <circle cx="160" cy="90" r="30" fill="#FFB86B" opacity=".14"/>
+              <circle cx="160" cy="90" r="11" fill="#FFF3D6"/>
+              <circle cx="206" cy="90" r="5" fill="#5EEAD4"/>
+              <circle cx="300" cy="90" r="5" fill="#FFB86B"/>
+              <path d="M300 90l-8-40" stroke="#FFB86B" stroke-width="2"/>
+            </svg>
+            <span class="chip">Prototype</span>
+            <h3>Orbit Lab</h3>
+            <p>Throw planets around a star and watch gravity work. Kepler's third law shows up live in the numbers. Made with classrooms in mind.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ideas-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="ideas-title">Ideas on the board</h2>
+          <p>Nothing here exists yet. If one of them would help you, or you'd like to build it, <a href="https://github.com/freedomwarriorx86/OpenAtlas-PlanetView/issues">tell us</a>.</p>
+        </div>
+        <ul class="ideas">
+          <li>
+            <b>PlanetView Classroom</b>
+            <span>Short guided lessons built on PlanetView: find a brown dwarf, measure how far a star moved, spot a variable star. Each one fits in a 40-minute class.</span>
+            <em>Next up</em>
+          </li>
+          <li>
+            <b>OpenAtlas Edu</b>
+            <span>An edition of <a href="../linux/">OpenAtlas Linux</a> for school smartboards and teachers' laptops: big touch targets, classroom tools, and Orbit Lab and Tonight's Sky built in.</span>
+            <em>Planned</em>
+          </li>
+          <li>
+            <b>Pass Finder</b>
+            <span>When can you see the International Space Station from your street? Computed in the browser from public orbit data, with a reminder you can add to your calendar.</span>
+            <em>Idea</em>
+          </li>
+          <li>
+            <b>Open Exam Practice</b>
+            <span>Free, ad-free practice questions for big school exams, with every question openly licensed so teachers can copy, fix and share them.</span>
+            <em>Idea</em>
+          </li>
+          <li>
+            <b>Dark Sky Map</b>
+            <span>How dark is the sky where you live, and where is the nearest truly dark spot? Built from open satellite night-light data.</span>
+            <em>Idea</em>
+          </li>
+          <li>
+            <b>Meteor Counter</b>
+            <span>A simple phone page for counting meteors during a shower, made to be used in the dark, with results that go to open science projects if you want.</span>
+            <em>Idea</em>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" stroke="#5EEAD4" stroke-width="2"/>
+          <g transform="rotate(-25 14 14)">
+            <ellipse cx="14" cy="14" rx="12" ry="5" stroke="#5EEAD4" stroke-width="1.5"/>
+            <circle cx="25.05" cy="12.05" r="2.5" fill="#FFB86B"/>
+          </g>
+        </svg>
+        OpenAtlas
+      </a>
+      <nav aria-label="Footer">
+        <a href="../planetview/">PlanetView</a>
+        <a href="../linux/">OpenAtlas Linux</a>
+        <a href="https://github.com/freedomwarriorx86/OpenAtlas-PlanetView">GitHub</a>
+      </nav>
+      <p>Open source since 2026. Not affiliated with NASA.</p>
+    </div>
+  </footer>
+</body>
+</html>

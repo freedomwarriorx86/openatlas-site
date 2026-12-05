@@ -1,0 +1,55 @@
+/* Tonight's Sky: page-specific styles on top of site.css */
+.tn-hero { padding-bottom: 36px; }
+.tn-app { padding-bottom: 90px; }
+
+.tn-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 18px; padding: 22px 24px; border-radius: 22px;
+  background: var(--sky-raised); box-shadow: inset 0 0 0 1px var(--line); }
+.tn-controls label { display: flex; flex-direction: column; gap: 6px; font-size: .95rem; color: var(--haze); }
+.tn-controls select, .tn-controls input {
+  height: 48px; padding: 0 14px; border-radius: 12px; border: 0; font: inherit; font-size: 1.02rem;
+  color: var(--star); background: var(--sky-deep); box-shadow: inset 0 0 0 1.5px var(--line); }
+.tn-controls select:hover, .tn-controls input:hover { box-shadow: inset 0 0 0 1.5px var(--ring); }
+.tn-controls input::-webkit-calendar-picker-indicator { filter: invert(.85); }
+.tn-locate { height: 48px; font-size: 1rem; background: none; border: 0; cursor: pointer; }
+.tn-where { margin-left: auto; color: var(--haze); font-size: .95rem; align-self: center; }
+
+.tn-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; margin-top: 40px; align-items: start; }
+.tn-dome { margin: 0; }
+.tn-dome svg { width: 100%; max-width: 540px; margin: 0 auto; overflow: visible; }
+.tn-dome figcaption { margin: 18px auto 0; max-width: 540px; color: var(--haze); font-size: .95rem; }
+.tn-card { font: 600 7px var(--display); fill: var(--haze); }
+.tn-alt { font: 4.5px var(--body); fill: var(--haze); opacity: .6; }
+.tn-label { font: 700 6px var(--body); fill: var(--star); paint-order: stroke; stroke: #060B1E; stroke-width: 2px; }
+
+.tn-scrub { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 14px; max-width: 540px; margin: 22px auto 0; }
+.tn-scrub label { color: var(--haze); font-size: .95rem; }
+.tn-scrub output { font-family: var(--display); font-weight: 500; font-variant-numeric: tabular-nums; min-width: 4ch; }
+.tn-scrub input[type=range] { accent-color: var(--planet); width: 100%; height: 28px; }
+.tn-now { height: 38px; padding: 0 14px; border-radius: 999px; border: 0; cursor: pointer; font: 700 .95rem var(--body);
+  color: var(--star); background: none; box-shadow: inset 0 0 0 1.5px var(--line); }
+.tn-now:hover { box-shadow: inset 0 0 0 1.5px var(--ring); }
+
+.tn-h { font-size: var(--step-1); margin-bottom: 14px; }
+.tn-sun { color: var(--haze); margin-bottom: 18px; }
+.tn-list ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.tn-list li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 14px 2px; border-bottom: 1px solid var(--line); }
+.tn-list li b { font-family: var(--display); font-weight: 500; letter-spacing: -0.01em; }
+.tn-list .tn-at { color: var(--ring); font-variant-numeric: tabular-nums; font-size: .95rem; white-space: nowrap; }
+.tn-list .tn-say { grid-column: 2 / -1; color: var(--haze); font-size: 1rem; line-height: 1.5; }
+.tn-list li.is-down b, .tn-list li.is-down .tn-at { opacity: .55; }
+.tn-list li.is-down .tn-at { color: var(--haze); }
+.tn-dot { width: 12px; height: 12px; border-radius: 50%; justify-self: center; }
+.tn-moon { width: 18px; height: 18px; }
+
+.tn-night { margin-top: 64px; }
+.tn-night .fine { margin-bottom: 18px; }
+.tn-night svg { width: 100%; border-radius: 16px; cursor: crosshair; }
+.tn-tick { font: 12px var(--body); fill: var(--haze); font-variant-numeric: tabular-nums; }
+.tn-row { font: 500 13px var(--display); fill: var(--star); }
+
+
+
+@media (max-width: 900px) {
+  .tn-grid { grid-template-columns: 1fr; gap: 36px; }
+  .tn-where { margin-left: 0; width: 100%; }
+}

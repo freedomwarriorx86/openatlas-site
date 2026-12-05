@@ -4,6 +4,13 @@ The website for **OpenAtlas**, a home for free, open-source tools, founded in 20
 
 - `index.html`: the OpenAtlas home page (projects, the story, what "open" means)
 - `planetview/index.html`: the PlanetView project page, with the one-minute video
+- `linux/index.html`: the OpenAtlas Linux project page (editions, toolkits, the software-freedom choice, status)
+- `lab/index.html`: the Lab: prototypes you can try, and the ideas board
+- `lab/tonight/`: **Tonight's Sky**, which planets are up tonight. `sky.js` is a dependency-free
+  ephemeris (JPL approximate elements + truncated Meeus Moon), checked against JPL Horizons
+  to within 0.1°. Test it with Node: `node -e 'console.log(require("./lab/tonight/sky.js").position("Mars", new Date()))'`
+- `lab/orbits/`: **Orbit Lab**, a gravity sandbox with a live Kepler's-third-law table.
+  `?scene=solar|comet|binary|figure8&t=<seconds>` opens a scene already running
 - `assets/`: stylesheet, the logo script and the favicon
 - `media/`: the video, its poster and app screenshots
 

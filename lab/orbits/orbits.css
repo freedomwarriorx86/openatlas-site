@@ -1,0 +1,38 @@
+/* Orbit Lab: page-specific styles on top of site.css */
+.ol-hero { padding-bottom: 36px; }
+.ol-app { padding-bottom: 90px; }
+
+.ol-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px; margin-bottom: 16px; }
+.ol-presets, .ol-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.ol-bar button {
+  height: 42px; padding: 0 16px; border-radius: 999px; border: 0; cursor: pointer;
+  font: 700 .98rem var(--body); color: var(--star); background: none; box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.ol-bar button:hover { box-shadow: inset 0 0 0 1.5px var(--ring); }
+.ol-presets button[aria-pressed="true"] { background: var(--ring); color: #04201C; box-shadow: none; }
+.ol-controls label { display: inline-flex; align-items: center; gap: 10px; color: var(--haze); font-size: .98rem; }
+.ol-speed input { accent-color: var(--planet); width: 110px; }
+.ol-check input { accent-color: var(--ring); width: 18px; height: 18px; }
+.ol-check { margin-right: 6px; }
+
+.ol-stage { border-radius: 24px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(3, 6, 18, .6); }
+.ol-stage canvas { display: block; width: 100%; height: min(70vh, 640px); min-height: 380px; cursor: crosshair; touch-action: none; }
+
+.ol-below { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 20px 48px; margin-top: 44px; align-items: start; }
+.ol-h { font-size: var(--step-1); margin-bottom: 12px; }
+#count { color: var(--star); font-weight: 700; }
+#kepler { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 1rem; }
+#kepler th { text-align: left; font-weight: 700; color: var(--haze); font-size: .9rem; padding: 0 10px 10px 0; border-bottom: 1px solid var(--line); }
+#kepler td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+#kepler abbr { text-decoration: none; }
+#kepler .ol-k { color: var(--planet); font-weight: 700; }
+#kepler .ol-shape { color: var(--haze); }
+#kepler .esc { color: #FF8A65; }
+.ol-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; vertical-align: 1px; }
+#kepler-empty { grid-column: 2; }
+
+@media (max-width: 900px) {
+  .ol-below { grid-template-columns: 1fr; }
+  #kepler-empty { grid-column: 1; }
+  .ol-below table { display: block; overflow-x: auto; }
+}

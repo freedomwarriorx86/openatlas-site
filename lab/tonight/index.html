@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tonight's Sky: which planets are up | OpenAtlas Lab</title>
+  <meta name="description" content="See which planets and the Moon are up tonight from where you are, when they rise and set, and where to look. Free, open source, works offline, sends nothing anywhere.">
+  <meta name="theme-color" content="#0B1430">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Unbounded:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="tonight.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="../../" aria-label="OpenAtlas home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" stroke="#5EEAD4" stroke-width="2"/>
+          <g transform="rotate(-25 14 14)">
+            <ellipse cx="14" cy="14" rx="12" ry="5" stroke="#5EEAD4" stroke-width="1.5"/>
+            <circle cx="25.05" cy="12.05" r="2.5" fill="#FFB86B"/>
+          </g>
+        </svg>
+        OpenAtlas
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="../../#projects" class="hide-sm">Projects</a>
+        <a href="../" aria-current="page">Lab</a>
+        <a href="../../#about" class="hide-sm">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pv-hero tn-hero">
+      <div class="wrap">
+        <a class="crumb" href="../">OpenAtlas Lab</a>
+        <h1>Tonight's Sky</h1>
+        <p class="lead">Which planets are up tonight, when they rise and set, and <strong>where to look</strong>. Worked out in your browser. Nothing you enter leaves this page.</p>
+        <p class="chip">Prototype</p>
+      </div>
+    </section>
+
+    <section class="tn-app" aria-label="Tonight's Sky">
+      <div class="wrap">
+        <form class="tn-controls" id="controls" onsubmit="return false">
+          <label>Place
+            <select id="place"></select>
+          </label>
+          <button type="button" class="btn btn-line tn-locate" id="locate">Use my location</button>
+          <label>Night of
+            <input type="date" id="date" required>
+          </label>
+          <p class="tn-where" id="where" aria-live="polite"></p>
+        </form>
+
+        <div class="tn-grid">
+          <figure class="tn-dome">
+            <svg id="dome" viewBox="-110 -110 220 220" role="img" aria-labelledby="dome-desc"></svg>
+            <figcaption id="dome-desc">The whole sky above you. The edge is the horizon and the middle is straight up. North is at the top; east is on the left, as when you lie on your back with your head to the north.</figcaption>
+            <div class="tn-scrub">
+              <label for="time">Time</label>
+              <input type="range" id="time" min="0" max="288" step="1">
+              <output id="time-out" for="time"></output>
+              <button type="button" class="tn-now" id="now">Now</button>
+            </div>
+          </figure>
+
+          <div class="tn-list">
+            <h2 class="tn-h">At a glance</h2>
+            <p class="tn-sun" id="sun"></p>
+            <ul id="bodies"></ul>
+          </div>
+        </div>
+
+        <div class="tn-night">
+          <h2 class="tn-h">The night, hour by hour</h2>
+          <p class="fine">Bars show when each body is above the horizon. Bright bars mean the sky is dark enough to see it. Times are in your device's time zone.</p>
+          <svg id="timeline" viewBox="0 0 1000 300" role="img" aria-label="When each planet is above the horizon tonight"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="wrap tools">
+        <div>
+          <div class="section-head">
+            <h2 id="how-title">How it works</h2>
+          </div>
+          <p>The planets follow NASA JPL's published orbital elements, solved with Kepler's equation. The Moon uses a shortened version of the series in Jean Meeus's <i>Astronomical Algorithms</i>. Checked against JPL Horizons, every position lands within a tenth of a degree, which is less than a fifth of the Moon's width.</p>
+        </div>
+        <dl>
+          <dt>Accuracy</dt><dd>Better than 0.1° for the years 1800 to 2050.</dd>
+          <dt>Privacy</dt><dd>Your location stays in this page. "Use my location" asks your browser, and the answer is never sent anywhere.</dd>
+          <dt>Offline</dt><dd>Once the page has loaded, it works with no connection.</dd>
+          <dt>Code</dt><dd>Two small files, <a href="sky.js">sky.js</a> and <a href="tonight.js">tonight.js</a>, with no libraries.</dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" stroke="#5EEAD4" stroke-width="2"/>
+          <g transform="rotate(-25 14 14)">
+            <ellipse cx="14" cy="14" rx="12" ry="5" stroke="#5EEAD4" stroke-width="1.5"/>
+            <circle cx="25.05" cy="12.05" r="2.5" fill="#FFB86B"/>
+          </g>
+        </svg>
+        OpenAtlas
+      </a>
+      <nav aria-label="Footer">
+        <a href="../">Lab</a>
+        <a href="../../planetview/">PlanetView</a>
+        <a href="../../linux/">OpenAtlas Linux</a>
+      </nav>
+      <p>Open source since 2026. Not affiliated with NASA.</p>
+    </div>
+  </footer>
+
+  <script src="sky.js"></script>
+  <script src="tonight.js"></script>
+</body>
+</html>
