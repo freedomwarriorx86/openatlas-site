@@ -47,6 +47,28 @@
       </div>
     </section>
 
+    <section class="section os-shots" aria-label="Screenshots">
+      <div class="wrap">
+        <figure class="shot-main">
+          <img src="../media/openatlas-hyprland-desktop.jpg" width="1280" height="800"
+               alt="The OpenAtlas Hyprland desktop after installation: the OpenAtlas bar over a black-hole wallpaper.">
+          <figcaption>The Hyprland edition after a fresh install, in a virtual machine.</figcaption>
+        </figure>
+        <div class="shot-pair">
+          <figure>
+            <img src="../media/openatlas-login.jpg" width="1280" height="800" loading="lazy"
+                 alt="The OpenAtlas login screen with a large dotted clock, the user's name and a password field.">
+            <figcaption>The login screen.</figcaption>
+          </figure>
+          <figure>
+            <img src="../media/openatlas-installer-freedom.jpg" width="1280" height="800" loading="lazy"
+                 alt="The installer's Software freedom page, with Free software only selected.">
+            <figcaption>The installer's Software freedom page.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section class="section os-editions" aria-labelledby="ed-title">
       <div class="wrap">
         <div class="section-head">
@@ -82,17 +104,7 @@
           </div>
           <p>OpenAtlas itself is 100% free software. Some things people want, like Steam, Discord or NVIDIA's driver, aren't. Instead of hiding that or leaving it out, the installer asks you one clear question. Free software only is the default, and you can change your mind later.</p>
         </div>
-        <div class="freedom" role="img" aria-label="The installer's Software freedom page: two options, with 'Free software only' selected.">
-          <p class="freedom-title">Software freedom</p>
-          <div class="freedom-opt is-on">
-            <span class="radio" aria-hidden="true"></span>
-            <div><b>Free software only</b><span>Everything you install can be read, changed and shared. Recommended.</span></div>
-          </div>
-          <div class="freedom-opt">
-            <span class="radio" aria-hidden="true"></span>
-            <div><b>Also allow proprietary apps</b><span>Steam, Discord and the NVIDIA driver become available. Each one is clearly labelled.</span></div>
-          </div>
-        </div>
+
       </div>
     </section>
 
@@ -130,7 +142,8 @@
             <li class="done">Installer with Toolkits and Software freedom pages</li>
             <li class="done">All four editions resolve cleanly against Fedora 45</li>
             <li class="done">First bootable ISO: the live desktop starts in a virtual machine</li>
-            <li class="now">Test the installer end to end, on real hardware too</li>
+            <li class="done">Installer tested end to end in a virtual machine</li>
+            <li class="now">Fix what that test found, then try real hardware</li>
             <li>Public package repository and first download</li>
             <li>OpenAtlas Atomic: an image-based edition that updates all at once</li>
             <li>OpenAtlas Edu, for school smartboards and teachers</li>
