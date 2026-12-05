@@ -25,9 +25,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+html { background: var(--sky); }
 body {
   margin: 0;
-  background: var(--sky);
+  background: transparent;
   color: var(--star);
   font-family: var(--body);
   font-size: var(--step-0);
@@ -362,3 +363,12 @@ p { margin: 0; max-width: 62ch; text-wrap: pretty; }
   .btn { transition: none; }
 }
 .tools .section-head, .credits .section-head { margin-bottom: 22px; }
+
+/* atlas plates behind each section (assets/atlas-plates.js) */
+main > section { position: relative; isolation: isolate; }
+.atlas-plate { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
+.atlas-label { position: absolute; right: var(--gutter); bottom: 16px; font-style: italic; font-size: .85rem; color: var(--haze); opacity: .7; }
+/* like labels on a printed star chart: a halo in the sky colour keeps stars from touching letters */
+main > section p, main > section li, main > section dd, main > section dt, main > section h1, main > section h2, main > section h3,
+main > section figcaption, .atlas-label { text-shadow: 0 0 3px #0B1430, 0 0 8px #0B1430, 0 0 14px rgba(11, 20, 48, .8); }
