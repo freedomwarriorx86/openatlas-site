@@ -41,7 +41,8 @@
 
   <main id="main">
     <section class="intro">
-      <div class="wrap">
+      <canvas id="sky-now" role="img" aria-label="The sky tonight"></canvas>
+      <div class="wrap intro-text">
         <h1>We build free software and give it away.</h1>
         <p class="lead">A sky browser, an operating system and small tools for classrooms. All of it is open source, and all of it is made by a group of high school students.</p>
         <div class="actions">
@@ -49,10 +50,7 @@
           <a class="btn btn-line" href="https://github.com/freedomwarriorx86/OpenAtlas-PlanetView">Read the code</a>
         </div>
       </div>
-      <figure class="sky-plate">
-        <svg id="sky-now" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The sky tonight"></svg>
-        <figcaption class="wrap" id="sky-now-cap"><span></span><a href="lab/tonight/">See the sky from your town</a></figcaption>
-      </figure>
+      <p class="wrap sky-cap" id="sky-now-cap"><span></span><a href="lab/tonight/">See the sky from your town</a></p>
     </section>
 
     <section class="section" id="projects" aria-labelledby="projects-title">
@@ -185,9 +183,9 @@
     </div>
   </footer>
 
+  <script src="assets/stars.js"></script>
   <script src="lab/tonight/sky.js"></script>
   <script src="assets/sky-now.js"></script>
-  <script src="assets/stars.js"></script>
   <script src="assets/atlas-plates.js"></script>
 </body>
 </html>
