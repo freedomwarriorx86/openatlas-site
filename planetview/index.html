@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlanetView: watch the infrared sky change | OpenAtlas</title>
+  <meta name="description" content="PlanetView plays every NASA SPHEREx infrared image of any spot in the sky like a flipbook, so moving and changing objects stand out. Free and open source.">
+  <meta property="og:title" content="PlanetView by OpenAtlas">
+  <meta property="og:description" content="Watch the infrared sky change over time. Free and open source.">
+  <meta property="og:image" content="../media/planetview-video-poster.jpg">
+  <meta name="theme-color" content="#0B1430">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Unbounded:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="OpenAtlas home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" stroke="#5EEAD4" stroke-width="2"/>
+          <g transform="rotate(-25 14 14)">
+            <ellipse cx="14" cy="14" rx="12" ry="5" stroke="#5EEAD4" stroke-width="1.5"/>
+            <circle cx="25.05" cy="12.05" r="2.5" fill="#FFB86B"/>
+          </g>
+        </svg>
+        OpenAtlas
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="./" aria-current="page">PlanetView</a>
+        <a href="../#about" class="hide-sm">About</a>
+        <a href="https://github.com/freedomwarriorx86/OpenAtlas-PlanetView">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pv-hero">
+      <div class="wrap">
+        <a class="crumb" href="../#projects">OpenAtlas projects</a>
+        <h1>PlanetView</h1>
+        <p class="lead">Type in a star's name or a spot in the sky. PlanetView finds <strong>every SPHEREx infrared image</strong> of it and plays them like a flipbook, so anything that moved or changed jumps out.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="https://openatlas-dvb8.onrender.com">Open PlanetView</a>
+          <a class="btn btn-line" href="https://github.com/freedomwarriorx86/OpenAtlas-PlanetView">Read the code</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="film" aria-label="PlanetView in one minute">
+      <figure class="wrap">
+        <video controls preload="none" playsinline poster="../media/planetview-video-poster.jpg" width="1920" height="1080">
+          <source src="../media/planetview-1min.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="../media/planetview-1min.mp4">Download it instead</a>.
+        </video>
+        <figcaption>PlanetView in one minute: the problem, how it works and what it finds.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="how-title">How it works</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Pick a spot</h3>
+            <p>Type a name like Barnard's Star, or sky coordinates in degrees. Names are looked up in the SIMBAD database.</p>
+          </li>
+          <li>
+            <h3>PlanetView gathers the images</h3>
+            <p>It asks NASA's IRSA archive for every SPHEREx exposure that covers that spot, then cuts out and renders each one.</p>
+          </li>
+          <li>
+            <h3>Watch for change</h3>
+            <p>Play the images as a blink animation, stack them to see fainter things, or subtract early from late so movement is obvious.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="try-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="try-title">Try these</h2>
+          <p>Each link opens PlanetView already pointed at the object.</p>
+        </div>
+        <ul class="targets">
+          <li><a href="https://openatlas-dvb8.onrender.com/?ra=269.452&amp;dec=4.693&amp;fov=6&amp;mode=blink&amp;name=Barnard%27s+Star">
+            <span class="name">Barnard's Star</span><span class="why">The fastest-moving star in our sky. It visibly shifts between images.</span><span class="go">Open</span></a></li>
+          <li><a href="https://openatlas-dvb8.onrender.com/?ra=133.79513&amp;dec=-7.24515&amp;fov=6&amp;mode=blink&amp;name=WISE+0855">
+            <span class="name">WISE 0855−0714</span><span class="why">The coldest brown dwarf known. Bright in infrared, and on the move.</span><span class="go">Open</span></a></li>
+          <li><a href="https://openatlas-dvb8.onrender.com/?ra=217.429&amp;dec=-62.681&amp;fov=6&amp;mode=blink&amp;name=Proxima+Centauri">
+            <span class="name">Proxima Centauri</span><span class="why">The closest star to the Sun, with a large motion across the sky.</span><span class="go">Open</span></a></li>
+          <li><a href="https://openatlas-dvb8.onrender.com/?ra=10.685&amp;dec=41.269&amp;fov=6&amp;mode=stack&amp;name=M31">
+            <span class="name">Andromeda Galaxy</span><span class="why">Our big neighbour galaxy, shown as a stack of all its images.</span><span class="go">Open</span></a></li>
+          <li><a href="https://openatlas-dvb8.onrender.com/?ra=266.405&amp;dec=-29.0&amp;fov=6&amp;mode=blink&amp;name=Galactic+Center">
+            <span class="name">Galactic Center</span><span class="why">The crowded heart of the Milky Way, packed with stars.</span><span class="go">Open</span></a></li>
+        </ul>
+        <p class="targets-note">The first look at a new spot can take about a minute while the images download from IRSA. After that it's quick.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tools-title">
+      <div class="wrap tools">
+        <div>
+          <div class="section-head">
+            <h2 id="tools-title">What's inside</h2>
+          </div>
+          <dl>
+            <dt>Blink</dt><dd>Flip through every image in time order, at the speed you choose.</dd>
+            <dt>Stack</dt><dd>Combine all images into one deeper picture.</dd>
+            <dt>Difference</dt><dd>Subtract early images from late ones, so only what changed is left.</dd>
+            <dt>Light curve</dt><dd>See how bright a star was in each image, across a year of data.</dd>
+            <dt>Spectrum</dt><dd>Its brightness across SPHEREx's 102 infrared colours.</dd>
+            <dt>Star overlays</dt><dd>Known stars from Gaia DR3 and sources from AllWISE.</dd>
+            <dt>Share and save</dt><dd>Every view has its own link, and animations export as GIFs.</dd>
+          </dl>
+        </div>
+        <img src="../media/planetview-app.jpg" width="1350" height="960" loading="lazy"
+             alt="PlanetView's light curve view for WISE 0855, with blink, stack and difference thumbnails.">
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="credits-title">
+      <div class="wrap credits">
+        <div>
+          <div class="section-head">
+            <h2 id="credits-title">Data and credits</h2>
+          </div>
+          <ul>
+            <li><b>SPHEREx Data Release 1</b>, NASA/IPAC Infrared Science Archive (IRSA), doi:10.26131/IRSA652</li>
+            <li><b>Gaia DR3</b>, European Space Agency, Gaia Collaboration 2022</li>
+            <li><b>AllWISE</b>, via IRSA, Cutri et al. 2013</li>
+            <li><b>SIMBAD</b>, CDS, Strasbourg, for name lookup</li>
+          </ul>
+        </div>
+        <div class="origin">
+          <h3>Where it came from</h3>
+          <p>PlanetView was built in November 2026 at the NASA Space Apps Challenge in Niğde, for the Planet X and SPHEREx challenge, under the team name dreamlyfters. It's now maintained as part of OpenAtlas.</p>
+          <p>The code is free under the GNU AGPL-3.0 licence. Bug reports and ideas are welcome on <a href="https://github.com/freedomwarriorx86/OpenAtlas-PlanetView/issues">GitHub</a>.</p>
+          <p class="fine">PlanetView is an independent project and is not affiliated with or endorsed by NASA.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" stroke="#5EEAD4" stroke-width="2"/>
+          <g transform="rotate(-25 14 14)">
+            <ellipse cx="14" cy="14" rx="12" ry="5" stroke="#5EEAD4" stroke-width="1.5"/>
+            <circle cx="25.05" cy="12.05" r="2.5" fill="#FFB86B"/>
+          </g>
+        </svg>
+        OpenAtlas
+      </a>
+      <nav aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="https://github.com/freedomwarriorx86/OpenAtlas-PlanetView">GitHub</a>
+        <a href="https://openatlas-dvb8.onrender.com">Live app</a>
+      </nav>
+      <p>Open source since 2026. Not affiliated with NASA.</p>
+    </div>
+  </footer>
+</body>
+</html>
