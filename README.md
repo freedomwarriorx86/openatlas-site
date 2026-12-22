@@ -11,6 +11,8 @@ The website for **OpenAtlas**, a home for free, open-source tools, founded in 20
   to within 0.1°. Test it with Node: `node -e 'console.log(require("./lab/tonight/sky.js").position("Mars", new Date()))'`
 - `lab/orbits/`: **Orbit Lab**, a gravity sandbox with a live Kepler's-third-law table.
   `?scene=solar|comet|binary|figure8&t=<seconds>` opens a scene already running
+- `lab/tracker/`: **Logbook**, a project tracker and work log. Projects are planets and their orbit is
+  their status. Data stays in the browser's localStorage, with JSON backup/import and Markdown export
 - `assets/`: stylesheet, the logo script and the favicon
 - `media/`: the video, its poster and app screenshots
 

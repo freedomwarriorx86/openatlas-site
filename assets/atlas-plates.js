@@ -32,7 +32,7 @@
       [[248.97, -28.2], [252.5, -34.3]], [[252.5, -34.3], [253.6, -38.0]], [[253.6, -38.0], [258.0, -43.2]], [[258.0, -43.2], [264.3, -43.0]],
       [[264.3, -43.0], [266.9, -40.1]], [[266.9, -40.1], [263.4, -37.1]]] }
   ];
-  var PAGE_PLATES = { home: [0, 1, 2, 4], lab: [5, 2, 4, 0], linux: [1, 0, 3, 2, 5], planetview: [0, 2, 1, 3, 4], tonight: [3, 1], orbits: [2, 4] };
+  var PAGE_PLATES = { home: [0, 1, 2, 4], lab: [5, 2, 4, 0], linux: [1, 0, 3, 2, 5], planetview: [0, 2, 1, 3, 4], tonight: [3, 1], orbits: [2, 4], tracker: [3] };
 
   var stars = [];
   for (var i = 0; i < DATA.length; i += 4) stars.push([DATA[i] * D2R, DATA[i + 1] * D2R, DATA[i + 2], tint(DATA[i + 3] * 100)]);
@@ -133,10 +133,10 @@
   }
 
   var path = location.pathname.replace(/index\.html$/, "");
-  var key = /\/tonight\/$/.test(path) ? "tonight" : /\/orbits\/$/.test(path) ? "orbits" : /\/lab\/$/.test(path) ? "lab" :
+  var key = /\/tonight\/$/.test(path) ? "tonight" : /\/orbits\/$/.test(path) ? "orbits" : /\/tracker\/$/.test(path) ? "tracker" : /\/lab\/$/.test(path) ? "lab" :
             /\/linux\/$/.test(path) ? "linux" : /\/planetview\/$/.test(path) ? "planetview" : "home";
   var order = PAGE_PLATES[key];
-  var targets = Array.prototype.slice.call(document.querySelectorAll("main > section:not(.tn-app):not(.ol-app):not(.film):not(.intro)"));
+  var targets = Array.prototype.slice.call(document.querySelectorAll("main > section:not(.tn-app):not(.ol-app):not(.tk-app):not(.film):not(.intro), .tk-sky"));
   function drawAll() { targets.forEach(function (sec, i) { draw(sec, PLATES[order[i % order.length]]); }); }
   var t = null;
   function later() { clearTimeout(t); t = setTimeout(drawAll, 150); }

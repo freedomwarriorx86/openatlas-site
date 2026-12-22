@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logbook: track your projects | OpenAtlas Lab</title>
+  <meta name="description" content="Keep track of every project and log what you do. Free, open source, no account, and everything stays in your browser.">
+  <meta name="theme-color" content="#0B1430">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Unbounded:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="tracker.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="../../" aria-label="OpenAtlas home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" stroke="#5EEAD4" stroke-width="2"/>
+          <g transform="rotate(-25 14 14)">
+            <ellipse cx="14" cy="14" rx="12" ry="5" stroke="#5EEAD4" stroke-width="1.5"/>
+            <circle cx="25.05" cy="12.05" r="2.5" fill="#FFB86B"/>
+          </g>
+        </svg>
+        OpenAtlas
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="../../#projects" class="hide-sm">Projects</a>
+        <a href="../" aria-current="page">Lab</a>
+        <a href="../../#about" class="hide-sm">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="tk-app" aria-label="Logbook">
+      <div class="tk-sky" aria-hidden="true"></div>
+      <div class="tk-top">
+        <div>
+          <a class="crumb" href="../">OpenAtlas Lab</a>
+          <h1>Logbook</h1>
+        </div>
+        <div class="tk-tools">
+          <button type="button" class="btn btn-main" id="jump">Write in the log</button>
+          <button type="button" class="btn btn-line" id="new">New project</button>
+          <button type="button" class="btn btn-line" id="data">Back up or import</button>
+        </div>
+      </div>
+
+      <div class="tk-map" id="map">
+        <svg id="orbits" aria-hidden="true"></svg>
+        <div id="bodies"></div>
+        <div class="tk-empty" id="empty" hidden>
+          <h2>No projects yet</h2>
+          <p>Add your first one and it appears here as a planet. Its orbit shows where it stands.</p>
+          <div class="actions">
+            <button type="button" class="btn btn-main" id="empty-new">New project</button>
+            <button type="button" class="btn btn-line" id="empty-import">Import a file</button>
+            <button type="button" class="btn btn-line" id="example">Show an example</button>
+          </div>
+        </div>
+      </div>
+      <p class="tk-hint" id="hint">Drag a planet to another orbit to change its status. Click one to open it.</p>
+
+      <div class="tk-desk" id="desk">
+        <div class="tk-log">
+          <h2>Log</h2>
+          <form id="compose" class="tk-compose">
+            <label class="grow"><span>What happened?</span>
+              <textarea id="c-text" rows="2" required maxlength="4000"></textarea></label>
+            <div class="row">
+              <label><span>Project</span><select id="c-project"></select></label>
+              <label><span>Type</span><select id="c-kind"></select></label>
+              <label class="num"><span>Minutes spent</span><input id="c-min" type="number" min="0" max="1440" inputmode="numeric"></label>
+              <button class="btn btn-main" type="submit">Add to log</button>
+            </div>
+          </form>
+          <div class="tk-filter">
+            <label><span>Search the log</span><input id="f-text" type="search"></label>
+            <label><span>Show project</span><select id="f-project"></select></label>
+            <label><span>Show type</span><select id="f-kind"></select></label>
+          </div>
+          <div id="entries"></div>
+        </div>
+        <aside class="tk-side">
+          <h2>Needs you</h2>
+          <ul id="needs"></ul>
+          <h2>Last 12 weeks</h2>
+          <figure><svg id="weeks" role="img"></svg><figcaption id="weeks-cap"></figcaption></figure>
+        </aside>
+      </div>
+
+      <dialog id="panel" class="tk-panel" aria-label="Project"><div id="panel-body"></div></dialog>
+
+      <dialog id="new-dialog" class="tk-box" aria-labelledby="new-title">
+        <form id="new-form">
+          <h2 id="new-title">New project</h2>
+          <label><span>Name</span><input id="n-name" required maxlength="80" autocomplete="off"></label>
+          <label><span>Status</span><select id="n-status"></select></label>
+          <label><span>Next step (optional)</span><input id="n-next" maxlength="200" autocomplete="off"></label>
+          <div class="actions"><button class="btn btn-main" type="submit">Add project</button><button class="btn btn-line" type="button" data-close>Cancel</button></div>
+        </form>
+      </dialog>
+
+      <dialog id="data-dialog" class="tk-box" aria-labelledby="data-title">
+        <h2 id="data-title">Back up or import</h2>
+        <p>Your logbook is saved only in this browser. Clearing site data erases it, so download a backup now and then.</p>
+        <p id="backup-when"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-main" id="export">Download backup</button>
+          <button type="button" class="btn btn-line" id="export-md">Download as Markdown</button>
+        </div>
+        <h3>Import a backup</h3>
+        <p>Projects and entries are added to what you have. If both have the same project, the newer version stays.</p>
+        <label><span>Backup file (.json)</span><input type="file" id="import" accept=".json,application/json"></label>
+        <p class="err" id="import-err" role="alert"></p>
+        <div class="actions"><button type="button" class="btn btn-line" data-close>Close</button></div>
+      </dialog>
+
+      <div class="tk-toast" id="toast" role="status" hidden><span></span><button type="button" id="undo">Undo</button></div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" stroke="#5EEAD4" stroke-width="2"/>
+          <g transform="rotate(-25 14 14)">
+            <ellipse cx="14" cy="14" rx="12" ry="5" stroke="#5EEAD4" stroke-width="1.5"/>
+            <circle cx="25.05" cy="12.05" r="2.5" fill="#FFB86B"/>
+          </g>
+        </svg>
+        OpenAtlas
+      </a>
+      <nav aria-label="Footer">
+        <a href="../">Lab</a>
+        <a href="../../planetview/">PlanetView</a>
+        <a href="../../linux/">OpenAtlas Linux</a>
+      </nav>
+      <p>Open source since 2026. Not affiliated with NASA.</p>
+    </div>
+  </footer>
+
+  <script src="tracker.js"></script>
+  <script src="../../assets/stars.js"></script>
+  <script src="../../assets/atlas-plates.js"></script>
+</body>
+</html>
