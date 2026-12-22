@@ -4,7 +4,7 @@
   "use strict";
   var KEY = "openatlas-logbook-v1";
   var STATUS = { active: "Active", waiting: "Waiting", paused: "Paused", idea: "Idea", done: "Finished" };
-  var ORBITS = Object.keys(STATUS), AT = [0.13, 0.37, 0.57, 0.71, 0.85];
+  var ORBITS = Object.keys(STATUS), AT = [0.12, 0.33, 0.52, 0.7, 0.87];
   var KINDS = { progress: "Progress", note: "Note", decision: "Decision", problem: "Problem", change: "Change" };
   var LOOKS = [["#FFB86B", "#C9703A"], ["#5EEAD4", "#1F8E86"], ["#8FB4FF", "#4460B8"], ["#F29CA8", "#A84C68"],
                ["#E8D9A8", "#A58A4E"], ["#B9A3F0", "#6A50AE"], ["#A9D982", "#55893F"], ["#D5DDEB", "#7887A5"]];
@@ -149,10 +149,12 @@
   // ---------- map ----------
   var geo = null, nodes = {}, justDragged = false;
   function orbitX(i, y) { var r = geo.W * AT[i] + 300, dy = y - geo.H / 2; return Math.sqrt(Math.max(0, r * r - dy * dy)) - 300; }
-  function drawMap() {
+  function drawMap(rows) {
+    // Names are never cut. If one wraps onto more lines than its row allows, "rows" carries the height needed.
+    rows = Array.isArray(rows) ? rows : [72, 72, 72, 72, 44];
     var map = $("map"), W = map.clientWidth, asList = W < 900, none = !S.projects.length;
     var groups = ORBITS.map(function (st) { return S.projects.filter(function (p) { return p.status === st; }); });
-    var most = Math.max.apply(null, groups.map(function (g, i) { return g.length * (i === 4 ? 44 : 72); }));
+    var most = Math.max.apply(null, groups.map(function (g, i) { return g.length * rows[i]; }));
     var H = Math.max(440, most + 110);
     geo = { W: W, H: H }; map.classList.toggle("list", asList); map.style.height = H + "px";
     $("empty").hidden = !none; $("hint").hidden = none || asList; $("desk").hidden = $("jump").hidden = none;
@@ -165,7 +167,7 @@
     if (!none) groups.forEach(function (g, i) {
       if (asList && !g.length) return;
       var head = h("div", { className: "o-head" }, STATUS[ORBITS[i]], h("span", { text: g.length })); head.style.left = orbitX(i, 22) + 14 + "px"; items.push(head);
-      var step = Math.min(i === 4 ? 56 : 104, (H - 80) / Math.max(1, g.length)), prev = null;
+      var step = Math.min(Math.max(i === 4 ? 56 : 104, rows[i]), (H - 80) / Math.max(1, g.length)), prev = null;
       g.forEach(function (p, j) {
         // Finished stars zigzag a little around their line, so they read as a constellation.
         var y = 50 + (H - 60) / 2 + (j - (g.length - 1) / 2) * step, x = orbitX(i, y) + (i === 4 ? (j % 2 ? 9 : -9) : 0);
@@ -184,6 +186,10 @@
       });
     });
     box.replaceChildren.apply(box, items);
+    if (!asList) {
+      var need = groups.map(function (g, i) { return g.reduce(function (m, p) { return Math.max(m, nodes[p.id].el.querySelector(".txt").offsetHeight + 10); }, rows[i]); });
+      if (need.some(function (n, i) { return n > rows[i]; })) { nodes = old; drawMap(need); return; }
+    }
     void box.offsetWidth; // start from the old positions, then glide to the new ones
     Object.keys(nodes).forEach(function (id) { nodes[id].el.style.transform = nodes[id].to; });
     if (focused && nodes[focused]) nodes[focused].el.focus({ preventScroll: true });
@@ -408,5 +414,6 @@
   if (broken) toast("The saved logbook couldn't be read. Import a backup to restore it.");
   if (navigator.storage && navigator.storage.persist && S.projects.length) navigator.storage.persist();
   var rt, lastW = innerWidth; addEventListener("resize", function () { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(drawMap, 100); });
+  if (document.fonts) document.fonts.ready.then(function () { drawMap(); });
   addEventListener("storage", function (e) { if (e.key !== KEY) return; load(); render(); if (open) drawPanel(); }); // another tab changed it
 })();
