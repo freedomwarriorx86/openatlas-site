@@ -48,6 +48,7 @@
           <button type="button" class="btn btn-main" id="jump">Write in the log</button>
           <button type="button" class="btn btn-line" id="new">New project</button>
           <button type="button" class="btn btn-line" id="data">Back up or import</button>
+          <button type="button" class="btn btn-line" id="account" hidden>Sign in</button>
         </div>
       </div>
 
@@ -108,7 +109,7 @@
 
       <dialog id="data-dialog" class="tk-box" aria-labelledby="data-title">
         <h2 id="data-title">Back up or import</h2>
-        <p>Your logbook is saved only in this browser. Clearing site data erases it, so download a backup now and then.</p>
+        <p id="where">Your logbook is saved only in this browser. Clearing site data erases it, so download a backup now and then.</p>
         <p id="backup-when"></p>
         <div class="actions">
           <button type="button" class="btn btn-main" id="export">Download backup</button>
@@ -119,6 +120,23 @@
         <label><span>Backup file (.json)</span><input type="file" id="import" accept=".json,application/json"></label>
         <p class="err" id="import-err" role="alert"></p>
         <div class="actions"><button type="button" class="btn btn-line" data-close>Close</button></div>
+      </dialog>
+
+      <dialog id="sync-dialog" class="tk-box" aria-labelledby="sync-title">
+        <form id="sync-form">
+          <h2 id="sync-title">Your account</h2>
+          <div id="sync-out" class="tk-stack">
+            <p>Sign in to see the same logbook on every device. Your projects and log are then also stored online, and only your account can read them.</p>
+            <label><span>Email</span><input id="sync-email" type="email" autocomplete="email" required></label>
+            <div class="actions"><button class="btn btn-main" type="submit" id="sync-send">Email me a sign-in link</button><button class="btn btn-line" type="button" data-close>Cancel</button></div>
+          </div>
+          <div id="sync-in" class="tk-stack" hidden>
+            <p id="sync-who"></p><p id="sync-state" role="status"></p>
+            <p>Signing out removes the logbook from this browser. It stays in your account.</p>
+            <div class="actions"><button class="btn btn-main" type="button" id="sync-now">Sync now</button><button class="btn btn-line" type="button" id="sync-leave">Sign out</button><button class="btn btn-line" type="button" data-close>Close</button></div>
+          </div>
+          <p class="err" id="sync-msg" role="status"></p>
+        </form>
       </dialog>
 
       <div class="tk-toast" id="toast" role="status" hidden><span></span><button type="button" id="undo">Undo</button></div>
@@ -147,6 +165,8 @@
   </footer>
 
   <script src="tracker.js"></script>
+  <script src="sync-config.js"></script>
+  <script src="sync.js"></script>
   <script src="../../assets/stars.js"></script>
   <script src="../../assets/atlas-plates.js"></script>
 </body>

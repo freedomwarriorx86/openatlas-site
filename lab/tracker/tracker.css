@@ -142,3 +142,4 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .body, .body svg { transition: none; } .body.ping svg, .tk-panel[open] { animation: none; } }
 .tk-sky .atlas-label { display: none; }
+.tk-stack { display: flex; flex-direction: column; gap: 18px; }

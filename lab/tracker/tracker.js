@@ -51,6 +51,7 @@
     hideToast();
     try { localStorage.setItem(KEY, JSON.stringify(S)); }
     catch (e) { toast("This browser would not save that. Download a backup before you close the page."); }
+    if (api.onsave) api.onsave();
   }
   function project(id) { return S.projects.find(function (p) { return p.id === id; }); }
   function addLog(p, kind, text, min) { S.logs.push({ id: uid(), p: p, kind: kind, text: text, min: min || 0, at: Date.now() }); }
@@ -61,16 +62,58 @@
     addLog(p.id, "change", "Moved from " + STATUS[p.status] + " to " + STATUS[st]);
     p.status = st; touch(p); save(); render(); ping(p.id);
   }
-  function merge(d) {
+  // Deleted ids are remembered so other devices delete them too. Bringing something back therefore needs
+  // a newer date (projects) or a fresh id (log entries).
+  function revive(id) { while (S.gone[id]) id += "r"; return id; }
+  // fromFile: the person chose to import this, so it may bring back deleted things. Sync may not.
+  function merge(d, fromFile) {
+    if (fromFile) {
+      d.projects.forEach(function (p) { if (S.gone[p.id] && S.gone[p.id] >= p.updated) p.updated = Date.now(); });
+      d.logs.forEach(function (l) { l.id = revive(l.id); });
+    } else {
+      Object.keys(d.gone).forEach(function (id) { S.gone[id] = Math.max(S.gone[id] || 0, d.gone[id]); });
+      S.projects = S.projects.filter(function (p) { return !(S.gone[p.id] >= p.updated); });
+      S.logs = S.logs.filter(function (l) { return !S.gone[l.id]; });
+    }
     var logIds = {};
     d.projects.forEach(function (p) {
       if (S.gone[p.id] && S.gone[p.id] >= p.updated) return;
       var i = S.projects.findIndex(function (x) { return x.id === p.id; });
-      if (i < 0) S.projects.push(p); else if (p.updated > S.projects[i].updated) S.projects[i] = p;
+      if (i < 0) S.projects.push(p); else if (p.updated > S.projects[i].updated) Object.assign(S.projects[i], p); // same object, so an open panel stays valid
     });
     S.logs.forEach(function (l) { logIds["$" + l.id] = 1; });
     d.logs.forEach(function (l) { if (!logIds["$" + l.id] && !S.gone[l.id] && (!l.p || project(l.p))) S.logs.push(l); });
+    S.logs = S.logs.filter(function (l) { return !l.p || project(l.p); });
   }
+  function undoTo(before) {
+    var old = clean(JSON.parse(before)), now = Date.now(), cur = S;
+    S = old; S.gone = Object.assign({}, cur.gone);
+    cur.projects.forEach(function (p) { if (!project(p.id)) S.gone[p.id] = now; });
+    var had = {}; old.logs.forEach(function (l) { had["$" + l.id] = 1; });
+    cur.logs.forEach(function (l) { if (!had["$" + l.id]) S.gone[l.id] = now; });
+    S.projects.forEach(function (p) {
+      var c = cur.projects.find(function (x) { return x.id === p.id; });
+      if (!c || JSON.stringify(c) !== JSON.stringify(p)) p.updated = now + 1;
+    });
+    S.logs.forEach(function (l) { l.id = revive(l.id); });
+  }
+  function canon(d) {
+    var by = function (a, b) { return a.id < b.id ? -1 : 1; }; d = clean(JSON.parse(JSON.stringify(d)));
+    return JSON.stringify([d.projects.sort(by), d.logs.sort(by), Object.keys(d.gone).sort().map(function (k) { return [k, d.gone[k]]; })]);
+  }
+  // What sync.js may do with the logbook.
+  var api = window.Logbook = {
+    onsave: null,
+    payload: function () { var d = Object.assign({}, S); delete d.backup; return d; },
+    same: function (raw) { return canon(raw) === canon(S); },
+    busy: function () { var a = document.activeElement; return panel.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox"; },
+    pull: function (raw) {
+      var d = clean(raw), was = canon(S); merge(d); if (canon(S) === was) return;
+      localStorage.setItem(KEY, JSON.stringify(S)); hideToast(); render(); if (open) drawPanel();
+    },
+    setAside: function () { localStorage.setItem(KEY + "-other-account", JSON.stringify(S)); api.clear(); },
+    clear: function () { if (panel.open) panel.close(); S = blank(); localStorage.removeItem(KEY); hideToast(); render(); }
+  };
 
   // ---------- helpers ----------
   function h(tag, attrs) {
@@ -109,7 +152,7 @@
     (document.querySelector("dialog[open]") || document.querySelector(".tk-app")).append(t); t.hidden = false;
     toastTimer = setTimeout(hideToast, 9000);
   }
-  $("undo").onclick = function () { if (!undoState) return; S = JSON.parse(undoState); save(); render(); if (open) drawPanel(); };
+  $("undo").onclick = function () { if (!undoState) return; undoTo(undoState); save(); render(); if (open) drawPanel(); };
 
   // ---------- planets ----------
   var clip = 0;
@@ -390,7 +433,7 @@
     var f = this.files[0]; if (!f) return;
     f.text().then(function (t) {
       var d; try { d = clean(JSON.parse(t)); } catch (e) { $("import-err").textContent = "That file isn't a Logbook backup. Choose a .json file downloaded from this page."; return; }
-      var before = JSON.stringify(S); merge(d); $("data-dialog").close(); save(); render(); toast("Imported " + plural(d.projects.length, "project") + " and " + plural(d.logs.length, "log entry", "log entries") + ".", before);
+      var before = JSON.stringify(S); merge(d, true); $("data-dialog").close(); save(); render(); toast("Imported " + plural(d.projects.length, "project") + " and " + plural(d.logs.length, "log entry", "log entries") + ".", before);
     }, function () { $("import-err").textContent = "The browser couldn't read that file. Try choosing it again."; });
   };
   $("example").onclick = function () {
@@ -401,7 +444,7 @@
       mk("grant", "School grant", "waiting", 2, { waitingOn: "the school board", checkBack: iso(now + 5 * D) }), mk("weather", "Weather station", "paused", 3, { next: "Fix the rain sensor" }),
       mk("game", "Gravity board game", "idea", 5), mk("dial", "Sundial", "done", 4), mk("map", "Star map poster", "done", 7), mk("talk", "Eclipse talk", "done", 6)];
     var ls = [[0, "scope", "progress", "Lenses arrived. Focal length measures 610 mm, close to the label.", 40], [0, "club", "decision", "Plain HTML, no framework, so anyone in the club can edit it.", 0], [1, "club", "progress", "Finished the home page.", 95], [3, "scope", "problem", "The first tube bends. Try a double layer.", 30], [6, "grant", "note", "Sent the application.", 60], [9, "weather", "problem", "The rain sensor reads wet all the time.", 45], [15, "dial", "progress", "Painted the hour lines and set it up in the garden.", 120], [22, "map", "progress", "Printed the final poster.", 25], [31, "talk", "progress", "Gave the talk to two classes.", 80], [33, "dial", "note", "Checked it against a clock at noon.", 15]];
-    merge(clean({ app: "openatlas-logbook", projects: ps, logs: ls.map(function (l, i) { return { id: "ex-log" + i, at: now - l[0] * D - i * 6e4, p: "ex-" + l[1], kind: l[2], text: l[3], min: l[4] }; }) }));
+    merge(clean({ app: "openatlas-logbook", projects: ps, logs: ls.map(function (l, i) { return { id: "ex-log" + i, at: now - l[0] * D - i * 6e4, p: "ex-" + l[1], kind: l[2], text: l[3], min: l[4] }; }) }), true);
     save(); render(); toast("This is example data.", before);
   };
 

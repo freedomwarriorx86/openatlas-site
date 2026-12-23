@@ -13,6 +13,8 @@ The website for **OpenAtlas**, a home for free, open-source tools, founded in 20
   `?scene=solar|comet|binary|figure8&t=<seconds>` opens a scene already running
 - `lab/tracker/`: **Logbook**, a project tracker and work log. Projects are planets and their orbit is
   their status. Data stays in the browser's localStorage, with JSON backup/import and Markdown export
+  Optional sign-in and sync (`sync.js`) uses Supabase: run `schema.sql`, then fill in `sync-config.js`.
+  While that file is empty, sign-in is hidden
 - `assets/`: stylesheet, the logo script and the favicon
 - `media/`: the video, its poster and app screenshots
 
