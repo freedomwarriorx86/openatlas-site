@@ -1,5 +1,5 @@
 // Logbook. Every project is a planet and its orbit is its status; finished ones become fixed stars.
-// No libraries and no server: the logbook lives in this browser's localStorage.
+// No libraries. The logbook lives in this browser's localStorage; sync.js can also sync it.
 (function () {
   "use strict";
   var KEY = "openatlas-logbook-v1";
