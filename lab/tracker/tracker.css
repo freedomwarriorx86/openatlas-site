@@ -141,3 +141,4 @@ html:has(dialog[open]) { overflow: hidden; }
   .entries time { grid-column: 1 / -1; font-size: .92rem; }
 }
 @media (prefers-reduced-motion: reduce) { .body, .body svg { transition: none; } .body.ping svg, .tk-panel[open] { animation: none; } }
+.tk-sky .atlas-label { display: none; }
