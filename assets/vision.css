@@ -36,3 +36,16 @@ h1,h2,h3{color:#ecfffb;text-shadow:0 0 12px #5eead477,0 0 30px #5eead433}
 .lab-screen span{display:flex;justify-content:space-between;align-items:center;padding-top:12px;font:500 14px var(--display);letter-spacing:-.04em}
 .lab-screen b{font:700 18px var(--body);color:var(--teal);text-shadow:0 0 12px #5eead477}
 @media(max-width:700px){.lab-screens{grid-template-columns:1fr;gap:22px}.lab-screen img{aspect-ratio:1.8}}
+
+/* Keep ink and link accents readable on the pale editorial panels. */
+.paper-section :is(h1, h2, h3),
+.timeline :is(h1, h2, h3) {
+  color: var(--ink);
+  text-shadow: none;
+}
+.paper-section :is(.lead, .section-head p, .feature-copy p) {
+  color: #505966;
+}
+.paper-section .project-link .number { color: #80501f; }
+.paper-section .project-link span:last-child { color: #11675b; }
+.paper-section .project-link:hover strong { color: #075f55; }
