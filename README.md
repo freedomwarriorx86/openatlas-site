@@ -2,10 +2,12 @@
 
 The website for **OpenAtlas**, a home for free, open-source tools, founded in 2026 by a group of high school students.
 
-- `index.html`: the OpenAtlas home page (projects, the story, what "open" means)
+- `index.html`: the OpenAtlas suite home page and project timeline
+- `about/index.html`: the full OpenAtlas story and timeline
 - `planetview/index.html`: the PlanetView project page, with the one-minute video
 - `linux/index.html`: the OpenAtlas Linux project page (editions, toolkits, the software-freedom choice, status)
-- `lab/index.html`: the Lab: prototypes you can try, and the ideas board
+- `lab/index.html`: the Lab overview with direct links to Tonight’s Sky, Orbit Lab, and Logbook
+- `assets/vision.css`: the suite site’s jet-black and neon presentation, including reduced-motion-aware page transitions
 - `lab/tonight/`: **Tonight's Sky**, which planets are up tonight. `sky.js` is a dependency-free
   ephemeris (JPL approximate elements + truncated Meeus Moon), checked against JPL Horizons
   to within 0.1°. Test it with Node: `node -e 'console.log(require("./lab/tonight/sky.js").position("Mars", new Date()))'`
