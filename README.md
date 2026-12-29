@@ -17,6 +17,7 @@ The website for **OpenAtlas**, a home for free, open-source tools, founded in 20
   their status. Data stays in the browser's localStorage, with JSON backup/import and Markdown export
   Optional sign-in and sync (`sync.js`) uses Supabase: run `schema.sql`, then fill in `sync-config.js`.
   While that file is empty, sign-in is hidden
+- `lab/meteor-counter/`: **Meteor Counter**, an offline-friendly observing session counter with fireball marks, local session history, keyboard shortcuts, and CSV export
 - `assets/`: stylesheet, the logo script and the favicon
 - `media/`: the video, its poster and app screenshots
 
