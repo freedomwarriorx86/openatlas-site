@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020304">
+  <title>Meteor Counter | OpenAtlas Lab</title>
+  <meta name="description" content="A quiet, offline-friendly meteor observing counter. Mark meteors and fireballs, keep session notes, and export your observations.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Unbounded:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="counter.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="../../" aria-label="OpenAtlas home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" stroke="#5EEAD4" stroke-width="2"/>
+          <g transform="rotate(-25 14 14)"><ellipse cx="14" cy="14" rx="12" ry="5" stroke="#5EEAD4" stroke-width="1.5"/><circle cx="25.05" cy="12.05" r="2.5" fill="#FFB86B"/></g>
+        </svg>
+        OpenAtlas
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="../../" class="hide-sm">Projects</a>
+        <a href="../" aria-current="page">Lab</a>
+        <a href="../../about/" class="hide-sm">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pv-hero mc-hero">
+      <div class="wrap">
+        <a class="crumb" href="../">OpenAtlas Lab</a>
+        <h1>Meteor Counter</h1>
+        <p class="lead">Keep your eyes on the sky. One tap records a meteor, another marks a fireball. Your session stays on this device and works offline.</p>
+        <p class="mc-chip"><span aria-hidden="true"></span> Field tool · local by default · no account</p>
+      </div>
+    </section>
+
+    <section class="mc-app" aria-label="Meteor observing session">
+      <div class="wrap">
+        <div class="mc-grid">
+          <section class="mc-counter" id="counter-panel" aria-labelledby="count-title">
+            <div class="mc-counter-top">
+              <div>
+                <span class="mc-eyebrow" id="session-state">SESSION NOT STARTED</span>
+                <h2 id="count-title">Meteors observed</h2>
+              </div>
+              <span class="mc-live"><span aria-hidden="true"></span><span id="save-state">Saved on this device</span></span>
+            </div>
+            <div class="mc-count" id="meteor-count" aria-live="polite">0</div>
+            <p class="mc-target" id="current-target">Choose a shower or target, then start a session.</p>
+            <div class="mc-buttons">
+              <button class="mc-mark" id="mark-meteor" type="button" disabled>
+                <span class="mc-mark-icon" aria-hidden="true">✦</span>
+                <span>Mark meteor</span>
+                <kbd>Space</kbd>
+              </button>
+              <button class="mc-mark mc-fireball" id="mark-fireball" type="button" disabled>
+                <span class="mc-mark-icon" aria-hidden="true">☄</span>
+                <span>Mark fireball</span>
+                <kbd>F</kbd>
+              </button>
+            </div>
+            <div class="mc-counter-foot">
+              <span>Count includes fireballs</span>
+              <button class="mc-text-button" id="undo" type="button" disabled>Undo last sighting</button>
+            </div>
+          </section>
+
+          <aside class="mc-side">
+            <section class="mc-details" aria-labelledby="details-title">
+              <div class="mc-section-head">
+                <div><span class="mc-eyebrow">OBSERVATION</span><h2 id="details-title">Session details</h2></div>
+                <label class="mc-history-label" id="history-wrap" hidden>Past sessions<select id="history" aria-label="Choose a saved session"></select></label>
+              </div>
+              <div class="mc-fields">
+                <label>Shower or target <input id="target" type="text" maxlength="80" placeholder="e.g. Perseids, sporadics"></label>
+                <label>Site label <input id="site" type="text" maxlength="80" placeholder="Optional; stays on this device"></label>
+                <label>Sky conditions
+                  <select id="conditions">
+                    <option>Not recorded</option><option>Clear</option><option>Mostly clear</option><option>Patchy cloud</option><option>Mostly cloudy</option><option>Overcast</option>
+                  </select>
+                </label>
+                <label>Notes <textarea id="notes" rows="2" maxlength="500" placeholder="Moonlight, interruptions, anything useful"></textarea></label>
+              </div>
+              <div class="mc-session-actions">
+                <button class="btn btn-main" id="start-session" type="button">Start observing</button>
+                <button class="btn btn-line" id="end-session" type="button" hidden>End session</button>
+                <button class="btn btn-line" id="export-session" type="button" disabled>Download CSV</button>
+              </div>
+              <p class="mc-privacy">Everything is stored in this browser only. Export a CSV to keep a separate copy.</p>
+            </section>
+
+            <section class="mc-stats" aria-label="Session summary">
+              <div><span>Elapsed</span><strong id="elapsed">—</strong></div>
+              <div><span>Observed rate</span><strong id="rate">—</strong><small>meteors per hour</small></div>
+              <div><span>Started</span><strong id="started-at">—</strong></div>
+            </section>
+          </aside>
+        </div>
+
+        <section class="mc-log" aria-labelledby="log-title">
+          <div class="mc-section-head">
+            <div><span class="mc-eyebrow">SIGHTING LOG</span><h2 id="log-title">Recent activity</h2></div>
+            <span class="mc-log-count" id="log-count">0 sightings</span>
+          </div>
+          <ol class="mc-events" id="events" aria-live="polite"><li class="mc-empty">Start a session to begin your observing log.</li></ol>
+          <p class="mc-method">Observed rate is a simple count divided by elapsed session time. It is not a corrected zenithal hourly rate.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="section mc-how" aria-labelledby="how-title">
+      <div class="wrap mc-how-grid">
+        <div><span class="mc-eyebrow">A small tool for a long night</span><h2 id="how-title">Note the moment. Look back up.</h2></div>
+        <p class="fine">The big buttons work with a keyboard or a quick tap, so you can record a sighting without losing your place in the sky. No network, account, or location access is needed.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <a class="brand" href="../../">OpenAtlas</a>
+      <nav aria-label="Footer"><a href="../">Lab</a><a href="../../planetview/">PlanetView</a><a href="../../linux/">OpenAtlas Linux</a><a href="../tracker/">Logbook</a></nav>
+      <p>Open source since 2026. Not affiliated with NASA.</p>
+    </div>
+  </footer>
+  <script src="counter.js"></script>
+  <script src="../../assets/stars.js"></script>
+  <script src="../../assets/atlas-plates.js"></script>
+</body>
+</html>
