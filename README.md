@@ -4,6 +4,7 @@ The website for **OpenAtlas**, a home for free, open-source tools, founded in 20
 
 - `index.html`: the OpenAtlas suite home page and project timeline
 - `about/index.html`: the full OpenAtlas story and timeline
+- `join/index.html`: how to help, with links to the starter tasks in each repository
 - `planetview/index.html`: the PlanetView project page (slogan: “Watch the sky blink”), with the one-minute video
 - `linux/index.html`: the OpenAtlas Linux project page (editions, toolkits, the software-freedom choice, status)
 - `lab/index.html`: the Lab overview with direct links to Tonight’s Sky, Orbit Lab, Logbook, and Meteor Counter
@@ -32,3 +33,7 @@ To publish on GitHub Pages, push this folder to a repository and turn on
 Settings → Pages → "Deploy from a branch" (`main`, root). `.nojekyll` is included.
 
 Fonts: Unbounded and Atkinson Hyperlegible Next, from Google Fonts.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
