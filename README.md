@@ -4,7 +4,7 @@ The website for **OpenAtlas**, a home for free, open-source tools, founded in 20
 
 - `index.html`: the OpenAtlas suite home page and project timeline
 - `about/index.html`: the full OpenAtlas story and timeline
-- `planetview/index.html`: the PlanetView project page, with the one-minute video
+- `planetview/index.html`: the PlanetView project page (slogan: “Watch the sky blink”), with the one-minute video
 - `linux/index.html`: the OpenAtlas Linux project page (editions, toolkits, the software-freedom choice, status)
 - `lab/index.html`: the Lab overview with direct links to Tonight’s Sky, Orbit Lab, Logbook, and Meteor Counter
 - `assets/vision.css`: the suite pages’ jet-black and neon look. Pale panels redefine the colour variables, so new content in them stays readable
