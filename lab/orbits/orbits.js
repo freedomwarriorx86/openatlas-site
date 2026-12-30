@@ -201,7 +201,7 @@
 
   function draw() {
     var c = ctx; c.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
-    c.fillStyle = "#070D22"; c.fillRect(0, 0, view.w, view.h);
+    c.fillStyle = "#05070A"; c.fillRect(0, 0, view.w, view.h);
     stars.forEach(function (s) { c.globalAlpha = 0.15 + s[3] * 0.5; c.fillStyle = "#EAF0FB"; c.fillRect(s[0] * view.w, s[1] * view.h, s[2], s[2]); });
     c.globalAlpha = 1;
 

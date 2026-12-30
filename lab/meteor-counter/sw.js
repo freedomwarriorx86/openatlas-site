@@ -1,5 +1,5 @@
 "use strict";
-var CACHE = "openatlas-meteor-counter-v3";
+var CACHE = "openatlas-meteor-counter-v4";
 var FILES = [
   "./",
   "./index.html",
@@ -11,7 +11,7 @@ var FILES = [
   "../../assets/atlas-plates.js"
 ];
 self.addEventListener("install", function (event) {
-  event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
+  event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(FILES.map(function (file) { return new Request(file, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (event) {
   event.waitUntil(caches.keys().then(function (keys) {
@@ -21,8 +21,16 @@ self.addEventListener("activate", function (event) {
 self.addEventListener("fetch", function (event) {
   var request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(caches.match(request).then(function (cached) {
-    if (cached) return cached;
-    return fetch(request);
+  // Answer from the cache at once (no signal in the field), and refresh it for the next visit.
+  event.respondWith(caches.open(CACHE).then(function (cache) {
+    return cache.match(request, { ignoreSearch: true }).then(function (cached) {
+      var fresh = fetch(request, { cache: "no-cache" }).then(function (response) {
+        if (cached && response.ok) return cache.put(request, response.clone()).then(function () { return response; });
+        return response;
+      });
+      if (!cached) return fresh;
+      event.waitUntil(fresh.catch(function () {}));
+      return cached;
+    });
   }));
 });

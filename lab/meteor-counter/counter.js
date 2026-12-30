@@ -29,6 +29,10 @@
     return null;
   }
 
+  function running() {
+    return state.sessions.find(function (session) { return !session.endedAt; }) || null;
+  }
+
   function save() {
     try {
       localStorage.setItem(KEY, JSON.stringify(state));
@@ -137,7 +141,7 @@
     Object.keys(form).forEach(function (key) { form[key].disabled = ended; });
     setHidden($("start-session"), !!active);
     $("start-session").disabled = !!active;
-    $("start-session").textContent = session ? "Start new session" : "Start observing";
+    $("start-session").textContent = running() ? "Return to current session" : session ? "Start new session" : "Start observing";
     setHidden($("end-session"), !active);
     $("mark-meteor").disabled = !active;
     $("mark-fireball").disabled = !active;
@@ -149,6 +153,14 @@
   }
 
   function startSession() {
+    var current = running();
+    if (current) { // a past session is open while one is still being counted
+      state.selectedId = current.id;
+      save();
+      render();
+      $("mark-meteor").focus();
+      return;
+    }
     var session = {
       id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8),
       target: form.target.value.trim(),
@@ -242,11 +254,17 @@
   Object.keys(form).forEach(function (key) {
     form[key].addEventListener(key === "conditions" ? "change" : "input", updateDetails);
   });
+  // After a mouse or touch press, let go of the button: otherwise Space would press it again
+  // (a second fireball, or another undo) instead of marking a meteor.
+  ["mark-meteor", "mark-fireball", "undo"].forEach(function (id) {
+    $(id).addEventListener("click", function (event) { if (event.detail > 0) this.blur(); });
+  });
   document.addEventListener("keydown", function (event) {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     var tag = event.target && event.target.tagName;
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON" || tag === "A" || event.target.isContentEditable) return;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || event.target.isContentEditable) return;
     if (event.code === "Space") {
+      if (tag === "BUTTON" || tag === "A") return; // Space already presses a focused button
       event.preventDefault();
       addEvent("meteor");
     } else if (event.key.toLowerCase() === "f") {
@@ -255,7 +273,7 @@
   });
 
   if (!state.selectedId || !selected()) {
-    var activeSession = state.sessions.find(function (session) { return !session.endedAt; });
+    var activeSession = running();
     state.selectedId = activeSession ? activeSession.id : (state.sessions[0] ? state.sessions[0].id : null);
   }
   render();
